@@ -1,11 +1,10 @@
 class FormValidator {
   constructor(settings, formEl) {
-    this._formSelector = settings._formSelector;
-    this._inputSelector = settings._inputSelector;
-    this._submitButtonSelector = settings._submitButtonSelector;
-    this._errorClass = settings._errorClass;
-    this._inputErrorClass = settings._inputErrorClass;
-    this._inactiveButtonClass = settings._inactiveButtonClass;
+    this._inputSelector = settings.inputSelector;
+    this._submitButtonSelector = settings.submitButtonSelector;
+    this._errorClass = settings.errorClass;
+    this._inputErrorClass = settings.inputErrorClass;
+    this._inactiveButtonClass = settings.inactiveButtonClass;
     this._formEl = formEl;
   }
 
@@ -45,10 +44,10 @@ class FormValidator {
   };
 
   _hasInvalidInput = () => {
-  return this._inputList.some((inputElement) => {
-    return !inputElement.validity.valid;
-  });
-};
+    return this._inputList.some((inputElement) => {
+      return !inputElement.validity.valid;
+    });
+  };
 
   _setEventListeners() {
     this._inputList = Array.from(
@@ -73,6 +72,13 @@ class FormValidator {
       evt.preventDefault();
     });
     this._setEventListeners();
+  }
+  resetValidation() {
+    this._inputList.forEach((inputElement) => {
+      this._hideInputError(inputElement);
+    });
+    this._buttonElement.classList.add(this._inactiveButtonClass);
+    this._buttonElement.disabled = true;
   }
 }
 
