@@ -22,6 +22,7 @@ function handleDelete(completed) {
   if (completed) {
     todoCounter.updateCompleted(false);
   }
+  todoCounter.updateTotal(false);
 }
 
 const addTodoPopup = new PopupWithForm({
@@ -36,6 +37,7 @@ const addTodoPopup = new PopupWithForm({
     const id = uuidv4();
     const todoEl = generateTodo({ name, date, id });
     section.addItem(todoEl);
+    todoCounter.updateTotal(true);
     addTodoPopup.close();
   },
 });
@@ -57,16 +59,7 @@ const section = new Section({
   containerSelector: ".todos__list",
 });
 
-// call section instanace's renderItems method
 section.renderItems();
-
-// const openModal = (modal) => {
-//   modal.classList.add("popup_visible");
-// };
-
-// const closeModal = (modal) => {
-//   modal.classList.remove("popup_visible");
-// };
 
 function handleEscapeClose(evt) {
   if (evt.key === "Escape") {
@@ -78,29 +71,6 @@ addTodoButton.addEventListener("click", () => {
   addTodoPopup.open();
   document.addEventListener("keyup", handleEscapeClose);
 });
-
-// addTodoCloseBtn.addEventListener("click", () => {
-//   addTodoPopup.close();
-// });
-
-// const renderTodo = (item) => {
-//   const todo = generateTodo(item);
-//   todosList.append(todo);
-// };
-
-// addTodoForm.addEventListener("submit", (evt) => {
-//   evt.preventDefault();
-//   const name = evt.target.name.value;
-//   const dateInput = evt.target.date.value;
-
-//   const date = new Date(dateInput);
-//   date.setMinutes(date.getMinutes() + date.getTimezoneOffset());
-
-//   const id = uuidv4();
-//   const values = { name, date, id };
-//   renderTodo(values);
-//   closeModal(addTodoPopupEl);
-// });
 
 const newTodoValidator = new FormValidator(validationConfig, addTodoForm);
 newTodoValidator.enableValidation();

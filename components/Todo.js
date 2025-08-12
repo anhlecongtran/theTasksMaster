@@ -11,12 +11,12 @@ class Todo {
     this._todoDeleteBtn.addEventListener("click", () => {
       this._todoElement.remove();
       this._todoElement = null;
-      this._handleDelete;
+      this._handleDelete();
     });
 
     this._todoCheckboxEl.addEventListener("change", () => {
       this._data.completed = !this._data.completed;
-      this._handleCheck(this._completed);
+      this._handleCheck(this._data.completed);
     });
   }
 

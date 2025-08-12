@@ -12,7 +12,7 @@ class Popup {
     document.addEventListener("keyup", this._handleEscapeClose);
   }
   close() {
-    this._popupElement.remove("popup_visible");
+    this._popupElement.classList.remove("popup_visible");
     document.removeEventListener("keyup", this._handleEscapeClose);
   }
   setEventListeners() {
