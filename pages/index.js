@@ -35,8 +35,7 @@ const addTodoPopup = new PopupWithForm({
     date.setMinutes(date.getMinutes() + date.getTimezoneOffset());
 
     const id = uuidv4();
-    const todoEl = generateTodo({ name, date, id });
-    section.addItem(todoEl);
+    renderTodo({ name, date, id });
     todoCounter.updateTotal(true);
     addTodoPopup.close();
   },
@@ -53,19 +52,18 @@ const generateTodo = (data) => {
 const section = new Section({
   items: initialTodos, // pass intial todos
   renderer: (item) => {
-    const todo = generateTodo(item);
-    todosList.append(todo);
+    renderTodo(item);
   },
   containerSelector: ".todos__list",
 });
 
-section.renderItems();
+const renderTodo = (item) => {
+  const todoElement = generateTodo(item);
 
-function handleEscapeClose(evt) {
-  if (evt.key === "Escape") {
-    addTodoPopup.close();
-  }
-}
+  section.addItem(todoElement);
+};
+
+section.renderItems();
 
 addTodoButton.addEventListener("click", () => {
   addTodoPopup.open();
