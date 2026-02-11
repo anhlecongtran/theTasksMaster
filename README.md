@@ -23,8 +23,3 @@ Techniques:
 ![TasksMaster Main Screen](images/mainpage.png)
 ![TasksMaster Add Task Screen](images/addtask.png)
 
-## Deployment
-
-This project is deployed on GitHub Pages:
-
-https://github.com/anhlecongtran/se_project_todo-app
